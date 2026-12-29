@@ -17,3 +17,9 @@ for (i in 1:25) {
 }
 bad <- data.frame(from = 1:2, to = 2:1, cost = -1, capacity = 2)
 stopifnot(inherits(try(min_cost_flow(bad, 1, 2, 1), silent = TRUE), "try-error"))
+
+parallel_edges <- data.frame(from = c(1, 1, 2), to = c(2, 2, 3),
+                             cost = c(4, -1, 1), capacity = c(3, 2, 5))
+split_flow <- min_cost_flow(parallel_edges, 1, 3, 4)
+stopifnot(split_flow$delivered == 4, all(split_flow$flow == c(2, 2, 4)),
+          split_flow$cost == 10)
